@@ -1,0 +1,54 @@
+{
+  "id": "dimensionarium-weather",
+  "title": "Dimensionarium Weather Sync",
+  "description": "Synchronisiert echtes Berlin-Wetter und Tag/Nacht mit FXMaster-Effekten auf Szenen.",
+  "version": "0.3.2",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Dimensionarium",
+      "flags": {}
+    }
+  ],
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "socket": true,
+  "languages": [
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "lang/de.json",
+      "flags": {}
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json",
+      "flags": {}
+    }
+  ],
+  "license": "MIT",
+  "readme": "README.md",
+  "relationships": {
+    "requires": [
+      {
+        "id": "fxmaster",
+        "type": "module",
+        "compatibility": {}
+      },
+      {
+        "id": "lib-wrapper",
+        "type": "module",
+        "compatibility": {}
+      }
+    ]
+  },
+  "flags": {},
+  "url": "https://github.com/TimRoesler/dimensionarium-weather",
+  "manifest": "https://github.com/TimRoesler/dimensionarium-weather/releases/latest/download/module.json",
+  "download": "https://github.com/TimRoesler/dimensionarium-weather/releases/download/v0.3.2/module.zip"
+}

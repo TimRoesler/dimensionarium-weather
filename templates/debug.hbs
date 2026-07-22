@@ -1,0 +1,68 @@
+<div class="dw-debug" style="padding: 0.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+  <div>
+    <strong>Scene:</strong> {{sceneName}} |
+    <strong>Controller:</strong> {{#if isController}}yes{{else}}no{{/if}} |
+    <strong>Last update:</strong> {{lastUpdate}}
+  </div>
+
+  {{#if weather}}
+    <div style="border:1px solid var(--color-border-light-primary, #999); border-radius:6px; padding:0.5rem;">
+      <h3 style="margin:0 0 0.35rem 0;">Weather payload</h3>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px,1fr)); gap:0.35rem; font-size:12px;">
+        <div>isDay: {{weather.isDay}}</div>
+        <div>code: {{weather.weatherCode}}</div>
+        <div>temp: {{weather.temp}} °C</div>
+        <div>wind: {{weather.wind}}</div>
+        <div>rain: {{weather.rain}}</div>
+        <div>snow: {{weather.snow}}</div>
+        <div>clouds: {{weather.clouds}}</div>
+        <div>fog: {{weather.fog}}</div>
+        <div>lightning: {{weather.lightning}}</div>
+      </div>
+    </div>
+
+    <div style="border:1px solid var(--color-border-light-primary, #999); border-radius:6px; padding:0.5rem;">
+      <h3 style="margin:0 0 0.35rem 0;">Scene flags</h3>
+      <div style="font-size:12px; display:grid; grid-template-columns:repeat(auto-fit, minmax(160px,1fr)); gap:0.35rem;">
+        <div>Follow Weather: {{followWeather}}</div>
+        <div>Follow Day/Night: {{followDayNight}}</div>
+        <div>Intensity x: {{intensityMult}}</div>
+        <div>Excluded: {{#if excluded.length}}{{excluded}}{{else}}(none){{/if}}</div>
+      </div>
+    </div>
+
+    <div style="border:1px solid var(--color-border-light-primary, #999); border-radius:6px; padding:0.5rem;">
+      <h3 style="margin:0 0 0.35rem 0;">Computed profile → FXMaster</h3>
+      {{#if profile}}
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:0.35rem; font-size:12px;">
+          <div>Rain: {{profile.rain}}</div>
+          <div>Snow: {{profile.snow}}</div>
+          <div>Clouds: {{profile.clouds}}</div>
+          <div>Fog: {{profile.fog}}</div>
+          <div>Lightning: {{profile.lightning}}</div>
+          <div>Flash rate: {{profile.flash}}</div>
+          <div>Wind: {{profile.wind}}</div>
+        </div>
+        <hr style="margin:0.35rem 0;" />
+        <div style="font-size:12px;">
+          <strong>FX entries:</strong>
+          {{#if fxList.length}}
+            <ul style="margin:0.25rem 0 0 1rem; padding:0;">
+              {{#each fxList}}
+                <li><code>{{this.[0]}}</code> → {{this.[1].type}}</li>
+              {{/each}}
+            </ul>
+          {{else}}
+            (none)
+          {{/if}}
+        </div>
+      {{else}}
+        <div style="font-size:12px;">No profile computed.</div>
+      {{/if}}
+    </div>
+  {{else}}
+    <div style="border:1px solid var(--color-border-light-primary, #999); border-radius:6px; padding:0.5rem;">
+      <strong>No weather data yet.</strong> Trigger a poll or wait for the controller.
+    </div>
+  {{/if}}
+</div>
